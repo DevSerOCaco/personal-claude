@@ -7,7 +7,7 @@ argument-hint: "[pedidos específicos, ex.: 'foco em costas, 3 dias']"
 
 Pedidos do usuário: `$ARGUMENTS`
 
-Siga o protocolo do `CLAUDE.md` e a seção 4 (Metodologia). Leia perfil, conhecimento, decisões, o plano atual, as últimas 4–8 semanas do diário, a última avaliação e os exames com `fora_referencia`.
+Siga o protocolo do `CLAUDE.md` e a seção 4 (Metodologia). Leia perfil, conhecimento, decisões, o plano atual, as últimas 4–8 semanas do diário, a última avaliação, a última análise visual (`dados/analises/`, se houver) e os exames com `fora_referencia`.
 
 ## 1. Verificar se há informação suficiente
 São necessários: objetivo, nível, dias por semana, minutos por sessão, local e equipamentos, restrições e dores.
@@ -26,6 +26,7 @@ Apresente o plano **no chat, sem salvar ainda**:
 - Regra de progressão (padrão: dupla progressão) e critérios de deload.
 - Duração do ciclo (4–8 semanas).
 - Explique brevemente as escolhas principais, incluindo exercícios evitados por causa do `conhecimento.md`.
+- Se houver análise visual recente, use os `pontos_a_desenvolver` e as `assimetrias` para distribuir o volume (ex.: mais séries para o grupamento a desenvolver, trabalho unilateral para assimetrias), sempre dentro do objetivo e das prioridades do perfil, e diga o que veio da análise.
 - Confira que cada sessão cabe em `minutos_por_sessao` (estimativa: ~3 min por série em multiarticulares e ~2 min em isoladores, já com o descanso).
 
 ## 4. Ajustar

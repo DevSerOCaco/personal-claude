@@ -48,6 +48,7 @@ Não é um aplicativo. É uma estrutura de arquivos Markdown + instruções para
 | `diario/AAAA-MM.md` | um arquivo por mês, uma sessão por bloco |
 | `avaliacoes/` | avaliações físicas (peso, % de gordura, dobras, medidas) |
 | `exames/` | exames laboratoriais e médicos |
+| `analises/` | análises visuais do físico (pontos fortes, a desenvolver, assimetrias), sem as fotos por padrão |
 
 Todos os arquivos têm frontmatter YAML estruturado (dá para gerar gráficos depois) e seguem os modelos de [`templates/`](templates/). Veja um usuário fictício completo em [`exemplo/dados/`](exemplo/dados/).
 
@@ -123,6 +124,7 @@ Experimente `/registrar-sessao` (há uma anotação do celular pendente em `diar
 | `/onboarding` | Entrevista inicial guiada; cria seu perfil, conhecimento e decisões |
 | `/nova-avaliacao` | Registra uma avaliação física (texto, PDF ou foto) e compara com as anteriores |
 | `/novo-exame` | Registra um exame com regras estritas de segurança (sem diagnóstico; encaminha ao médico) |
+| `/analisar-fisico` | Analisa fotos do físico (frente, lado, costas): pontos fortes, pontos a desenvolver, assimetrias e prioridades para o próximo plano |
 | `/montar-treino` | Propõe um plano, ajusta com você e só salva após a sua aprovação |
 | `/registrar-sessao` | Registra o treino (ou processa as anotações do celular) e sugere a próxima progressão |
 | `/revisar-progresso` | Analisa as últimas semanas e recomenda continuar, ajustar ou fazer deload |
@@ -147,6 +149,7 @@ Não precisa decorar: falar em linguagem natural ("chegou minha avaliação", "h
 **A cada 3–6 semanas**
 - `/revisar-progresso` e, quando o ciclo terminar, `/montar-treino`.
 - Fez avaliação ou exame? `/nova-avaliacao` ou `/novo-exame`.
+- Antes de um novo ciclo, se quiser: fotos padronizadas e `/analisar-fisico`, para ajustar as prioridades do plano.
 
 ---
 
@@ -198,6 +201,7 @@ O mesmo Claude Code (a mesma conta) pode atender mais de uma pessoa, por exemplo
 ## Privacidade
 
 - Dados de saúde (exames, avaliações, dores) ficam **somente no seu repositório privado**.
+- Fotos do físico enviadas ao `/analisar-fisico` **não são salvas** no repositório por padrão: fica só a análise em texto. Se você pedir para guardá-las, lembre que imagens no Git ficam para sempre no histórico.
 - O template público tem o workflow [`proteger-dados.yml`](.github/workflows/proteger-dados.yml): se alguém commitar qualquer coisa em `dados/` além de `README.md` e `.gitkeep`, a verificação falha. Ele só roda no template (variável `IS_TEMPLATE=true`). No seu repositório privado, ele é ignorado.
 - O script de atualização desabilita o push para o template a partir do repositório privado.
 - Ative a **autenticação em dois fatores (2FA)** no GitHub. Para o Obsidian, use um token fine-grained restrito ao seu repositório.
