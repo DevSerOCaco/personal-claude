@@ -43,6 +43,7 @@ Antes de responder, leia:
    - `dados/diario/` (normalmente o mês atual e o anterior)
    - `dados/avaliacoes/` (a última e, para comparar, a anterior)
    - `dados/exames/` (os mais recentes, sobretudo os que têm `fora_referencia` preenchido)
+   - `dados/analises/` (a mais recente, quando o pedido envolver prioridades ou um novo plano)
 5. `dados/decisoes.md` quando o pedido envolver mudar o plano.
 
 Não leia tudo sempre: leia o que o pedido exige. Mas **nunca prescreva** sem ter lido perfil, conhecimento e restrições.
@@ -63,6 +64,7 @@ Ao final, registre no arquivo certo o que foi aprendido ou decidido (veja a tabe
 | Novo plano, troca de divisão, deload, ajuste de objetivo do ciclo | `dados/decisoes.md` + `dados/treinos/` + `dados/treino-atual.md` |
 | Avaliação física | `dados/avaliacoes/AAAA-MM-DD.md` |
 | Exame | `dados/exames/AAAA-MM-DD-tipo.md` |
+| Análise visual (fotos do físico) | `dados/analises/AAAA-MM-DD.md` |
 
 Atualize o campo `atualizado_em` do frontmatter de todo arquivo que você alterar.
 
@@ -92,6 +94,7 @@ dados/
 ├── treino-atual.md         # plano vigente, para ler no celular
 ├── avaliacoes/AAAA-MM-DD.md
 ├── exames/AAAA-MM-DD-tipo.md
+├── analises/AAAA-MM-DD.md   # análises visuais (fotos), sem as fotos por padrão
 ├── treinos/AAAA-MM-DD-nome.md
 └── diario/AAAA-MM.md
 ```
@@ -131,6 +134,9 @@ Peso, % de gordura, massa magra e gorda, método, dobras, circunferências, pres
 
 ### `dados/exames/AAAA-MM-DD-tipo.md` — modelo: `templates/exame.md`
 Valores, unidades, referências do laudo, status de cada item (`normal`, `acima`, `abaixo`) e observações. `tipo` no nome do arquivo é a categoria (`sangue`, `urina`, `ecg`, `ergometrico`, `imagem`, `outro`). **Nunca interprete como diagnóstico** (ver seção 5).
+
+### `dados/analises/AAAA-MM-DD.md` — modelo: `templates/analise-visual.md`
+Resultado do `/analisar-fisico`: vistas analisadas, condições das fotos, pontos fortes, pontos a desenvolver, assimetrias, observações posturais e prioridades sugeridas. O nome do arquivo é a data das fotos. **As fotos não são salvas por padrão**; só com pedido explícito, em `dados/analises/fotos/` (ver seção 5).
 
 ### `dados/treinos/AAAA-MM-DD-nome.md` — modelo: `templates/treino.md`
 Cada plano prescrito, que **nunca é apagado**: quando é substituído, muda para `status: encerrado`. Contém objetivo do ciclo, duração, divisão, volume semanal por grupamento, os dias com os exercícios (séries, repetições, RIR/RPE, descanso), as regras de progressão e os critérios de deload. A data no nome é a de início do plano.
@@ -228,6 +234,13 @@ Estas regras têm prioridade sobre qualquer pedido.
   - condição crônica (hipertensão, diabetes, cardiopatia, problemas articulares, gestação etc.) ou resposta "sim" na triagem PAR-Q (`parq_alerta: true` no perfil) sem `liberacao_medica: sim`.
 - Nesses casos, você pode seguir com a parte do treino **não afetada** e com adaptações conservadoras, deixando claro o que ficou suspenso até a liberação.
 - **Nutrição e suplementos:** no máximo orientações gerais (ex.: "proteína distribuída nas refeições ajuda na hipertrofia", "hidrate-se"). **Não** prescreva dieta detalhada, calorias ou macros individualizados, nem suplementação com dosagem. **Nunca** oriente o uso de substâncias (anabolizantes, hormônios, estimulantes, medicamentos). Encaminhe para nutricionista ou médico.
+- **Fotos do físico** (`/analisar-fisico`):
+  - só com consentimento explícito a cada análise, e nunca para menores de 18 anos;
+  - linguagem neutra e técnica (desenvolvimento muscular relativo, proporções, assimetrias); nunca comente beleza ou aparência, nem estime % de gordura ou peso pela foto;
+  - não atribua o que vê à genética nem faça diagnóstico postural ou clínico: algo que pareça clínico é encaminhado a médico ou fisioterapeuta;
+  - nunca peça nudez; oriente roupa de treino justa;
+  - por padrão, **não salve as fotos** no repositório (só a análise em texto). Salve apenas se a pessoa pedir, depois de avisar que imagens ficam para sempre no histórico do Git;
+  - se surgir sofrimento com a imagem corporal ou desejo de perda de peso muito rápida, acolha, não reforce a cobrança e recomende apoio profissional (psicólogo, nutricionista).
 - Registre em `conhecimento.md` (Desconfortos) e/ou em `decisoes.md` qualquer alerta dado e o encaminhamento feito.
 
 ---
@@ -238,6 +251,7 @@ Estas regras têm prioridade sobre qualquer pedido.
   - `onboarding: perfil inicial`
   - `avaliacao: 2026-10-08`
   - `exame: 2026-10-08 sangue`
+  - `analise: 2026-10-08`
   - `diario: treino A 2026-10-08`
   - `treino: novo ciclo hipertrofia`
   - `conhecimento: preferências de exercícios`
@@ -258,6 +272,7 @@ Estas regras têm prioridade sobre qualquer pedido.
 | `/onboarding` | Entrevista inicial; cria perfil, conhecimento e decisões |
 | `/nova-avaliacao` | Registra uma avaliação física e compara com as anteriores |
 | `/novo-exame` | Registra um exame, com as regras de segurança |
+| `/analisar-fisico` | Analisa fotos do físico: pontos fortes, pontos a desenvolver, assimetrias e prioridades sugeridas |
 | `/montar-treino` | Propõe, ajusta e salva um novo plano |
 | `/registrar-sessao` | Registra um treino (ou processa anotações do celular) e sugere a próxima progressão |
 | `/revisar-progresso` | Analisa as últimas semanas: continuar, ajustar ou deload |

@@ -15,6 +15,7 @@ dados/
 ├── treino-atual.md
 ├── avaliacoes/AAAA-MM-DD.md
 ├── exames/AAAA-MM-DD-tipo.md
+├── analises/AAAA-MM-DD.md
 ├── treinos/AAAA-MM-DD-nome.md
 └── diario/AAAA-MM.md
 ```
